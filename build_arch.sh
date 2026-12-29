@@ -6,7 +6,8 @@
 #
 # Ad-hoc signed by default. For a release, set:
 #   SIGN_ID         Developer ID Application identity (name or SHA-1)
-#   NOTARY_PROFILE  notarytool keychain profile; notarizes and staples each app
+#   NOTARY_PROFILE  notarytool keychain profile; notarizes and staples each app,
+#                   then makes a notarized .dmg of each (build_dmg.sh)
 set -euo pipefail
 SIGN_ID="${SIGN_ID:--}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-}"
@@ -64,6 +65,7 @@ if [ -n "$NOTARY_PROFILE" ]; then
     wait "$P1" || { echo "ERROR: notarizing arm64 failed"; FAILED=1; }
     wait "$P2" || { echo "ERROR: notarizing x86_64 failed"; FAILED=1; }
     [ "$FAILED" = 0 ] || exit 1
+    SIGN_ID="$SIGN_ID" NOTARY_PROFILE="$NOTARY_PROFILE" ./build_dmg.sh
 fi
 
 echo

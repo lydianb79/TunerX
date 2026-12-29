@@ -23,15 +23,15 @@
 
 ## Download
 
-| Your Mac | Download |
-|---|---|
-| Apple Silicon (M1 or later) | [**TunerX-arm64.zip**](https://github.com/lydianb79/TunerX/releases/latest/download/TunerX-arm64.zip) |
-| Intel | [**TunerX-x86_64.zip**](https://github.com/lydianb79/TunerX/releases/latest/download/TunerX-x86_64.zip) |
+| Your Mac | Download | Or as a zip |
+|---|---|---|
+| Apple Silicon (M1 or later) | [**TunerX-arm64.dmg**](https://github.com/lydianb79/TunerX/releases/latest/download/TunerX-arm64.dmg) | [TunerX-arm64.zip](https://github.com/lydianb79/TunerX/releases/latest/download/TunerX-arm64.zip) |
+| Intel | [**TunerX-x86_64.dmg**](https://github.com/lydianb79/TunerX/releases/latest/download/TunerX-x86_64.dmg) | [TunerX-x86_64.zip](https://github.com/lydianb79/TunerX/releases/latest/download/TunerX-x86_64.zip) |
 
 All versions are listed under [Releases](https://github.com/lydianb79/TunerX/releases). To check which Mac you have, open  → *About This Mac*: **Chip** means Apple Silicon, **Processor** means Intel.
 
 ### Install
-1. Unzip, then move **TunerX** to your *Applications* folder.
+1. Open the DMG and drag **TunerX** onto *Applications*. If you chose the zip, unzip it and move the app there yourself.
 2. Open it. From version 1.1.2 the builds are signed with a Developer ID and notarized by Apple, so macOS only asks you to confirm that you want to open an app downloaded from the internet.
 3. Allow **microphone access** when asked. macOS needs this for every audio input, including USB/Thunderbolt audio interfaces.
 
@@ -127,10 +127,10 @@ To develop in Xcode, run `open Package.swift`. For microphone access, run the ap
 Release builds need a *Developer ID Application* certificate and a notarytool keychain profile. Create the profile once with `xcrun notarytool store-credentials notary --team-id <team ID>`.
 
 ```bash
-# Signs, notarizes and staples both apps, then zips them
+# Signs, notarizes and staples both apps, then makes a .zip and a notarized .dmg of each
 SIGN_ID="Developer ID Application" NOTARY_PROFILE=notary ./build_arch.sh
 gh release create vX.Y.Z --target main --title "TunerX X.Y.Z" \
-  --notes-file RELEASE_NOTES.md build/TunerX-arm64.zip build/TunerX-x86_64.zip
+  --notes-file RELEASE_NOTES.md build/TunerX-{arm64,x86_64}.{dmg,zip}
 ```
 Keep the asset names unchanged: the download links above point to `releases/latest/download/<asset name>`.
 
@@ -153,6 +153,7 @@ Resources/                 Info.plist, entitlements, AppIcon.icns, AppIcon.png (
 docs/screenshot.jpg        README screenshot
 build_app.sh               build for this Mac
 build_arch.sh              separate arm64 and x86_64 builds and zips
+build_dmg.sh               signed, notarized DMGs of the notarized apps
 ```
 
 ## Notes
@@ -163,7 +164,8 @@ build_arch.sh              separate arm64 and x86_64 builds and zips
 
 ## Changelog
 ### 1.1.2
-- The apps are now signed with a Developer ID and notarized by Apple, so they open without the right-click workaround. No other changes.
+- The apps are now signed with a Developer ID and notarized by Apple, so they open without the right-click workaround. The tuner itself is unchanged.
+- Each version is also available as a DMG.
 
 ### 1.1.1
 - Fixed: panel titles on the Metal scale ("CHROMATIC", "FINE", "MICRO") were cut off at the left edge.
