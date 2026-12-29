@@ -32,10 +32,7 @@ All versions are listed under [Releases](https://github.com/lydianb79/TunerX/rel
 
 ### Install
 1. Unzip, then move **TunerX** to your *Applications* folder.
-2. The builds are ad-hoc signed and **not notarized**, so the first launch needs one extra step. **Right-click TunerX → Open → Open**, or allow it under *System Settings → Privacy & Security*. You can also remove the quarantine flag in Terminal:
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/TunerX-arm64.app
-   ```
+2. Open it. From version 1.1.2 the builds are signed with a Developer ID and notarized by Apple, so macOS only asks you to confirm that you want to open an app downloaded from the internet.
 3. Allow **microphone access** when asked. macOS needs this for every audio input, including USB/Thunderbolt audio interfaces.
 
 ## Quick start
@@ -127,8 +124,11 @@ open build/TunerX.app
 To develop in Xcode, run `open Package.swift`. For microphone access, run the app bundle produced by the build scripts. A bare executable launched from Xcode has no `NSMicrophoneUsageDescription` and gets no audio input.
 
 ### Publishing a release
+Release builds need a *Developer ID Application* certificate and a notarytool keychain profile. Create the profile once with `xcrun notarytool store-credentials notary --team-id <team ID>`.
+
 ```bash
-./build_arch.sh
+# Signs, notarizes and staples both apps, then zips them
+SIGN_ID="Developer ID Application" NOTARY_PROFILE=notary ./build_arch.sh
 gh release create vX.Y.Z --target main --title "TunerX X.Y.Z" \
   --notes-file RELEASE_NOTES.md build/TunerX-arm64.zip build/TunerX-x86_64.zip
 ```
@@ -162,6 +162,9 @@ build_arch.sh              separate arm64 and x86_64 builds and zips
 - Exclusive output (hog mode) also blocks system sounds on that device. TunerX releases it when it quits or when you turn the option off.
 
 ## Changelog
+### 1.1.2
+- The apps are now signed with a Developer ID and notarized by Apple, so they open without the right-click workaround. No other changes.
+
 ### 1.1.1
 - Fixed: panel titles on the Metal scale ("CHROMATIC", "FINE", "MICRO") were cut off at the left edge.
 
